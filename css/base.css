@@ -95,3 +95,53 @@ section{
 .sub-title{ font-size:clamp(1.3rem,2.6vw,1.7rem); }
 .sub-block{ margin-top:64px; }
 .text-link{ color:var(--accent); text-decoration:underline; }
+
+/* ---------- 註解提示 ----------
+   滑鼠移上去、鍵盤選到或手機點一下時，文字上方跳出說明 */
+.note{
+  position:relative;
+  display:inline-block;
+  text-decoration:underline dotted var(--accent) 1.5px;   /* 虛線底線表示這裡有註解 */
+  text-underline-offset:.3em;
+  cursor:help;
+}
+.note:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; border-radius:var(--radius-s); }
+.note-tip{
+  position:absolute;
+  left:0; bottom:calc(100% + 10px);
+  z-index:4;
+  width:max-content;
+  max-width:220px;
+  padding:9px 13px;
+  border:1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius:var(--radius-m);
+  background:rgba(8,10,12,.94);
+  box-shadow:0 12px 28px -12px #000;
+  color:#fff;
+  font-family:"Noto Sans TC","Noto Sans",sans-serif;
+  font-size:.84rem;
+  font-weight:500;
+  line-height:1.7;
+  visibility:hidden;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .18s ease, transform .18s ease, visibility 0s .18s;
+}
+/* 指向文字的小三角形 */
+.note-tip::after{
+  content:"";
+  position:absolute; left:20px; top:100%;
+  border:6px solid transparent;
+  border-top-color:color-mix(in srgb, var(--accent) 70%, #000);
+}
+/* 補滿文字和提示框之間的空隙，滑鼠移過去時才不會消失 */
+.note-tip::before{ content:""; position:absolute; left:0; right:0; top:100%; height:12px; }
+.note:hover .note-tip,
+.note:focus .note-tip{
+  visibility:visible;
+  opacity:1;
+  transform:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+@media (prefers-reduced-motion: reduce){ .note-tip{ transition:none !important; } }
+@media print{ .note{ text-decoration:none; } .note-tip{ display:none; } }

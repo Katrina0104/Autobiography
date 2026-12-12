@@ -60,6 +60,16 @@
   color:var(--muted);
   font-size:1.02rem;
 }
+/* 註解提示往右邊跳出，才不會蓋住名字（螢幕夠寬時） */
+@media (min-width:1100px){
+  .hero .role .note-tip{ left:calc(100% + 14px); bottom:50%; margin-bottom:-33px; }
+  .hero .role .note-tip::after{
+    left:-12px; top:calc(50% - 6px);
+    border-color:transparent;
+    border-right-color:color-mix(in srgb, var(--accent) 70%, #000);
+  }
+  .hero .role .note-tip::before{ left:-16px; right:100%; top:0; height:100%; }
+}
 .hero .quote{
   margin-top: 34px;
   font-family:"Noto Serif TC", serif;
