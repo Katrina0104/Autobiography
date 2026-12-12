@@ -1,0 +1,22 @@
+/* Scroll reveal 的外觀，觸發時機在 js/reveal.js */
+
+/* 起點：透明，往下移 28px
+   這裡故意不寫 transition，否則載入時內容會先「淡出」一次才淡入 */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);          /* 改成 scale(.94) 就會變成放大浮現 */
+}
+
+/* 終點：完全顯示，回到原位。從起點到終點的過程由 transition 自動補間 */
+.reveal.is-visible{
+  opacity:1;
+  transform:none;
+  transition:
+    opacity .7s ease,
+    transform .7s cubic-bezier(.2, .7, .2, 1);   /* 先快後慢，比較自然 */
+}
+
+/* 列印時不會捲動，所以全部直接顯示 */
+@media print{
+  .reveal{ opacity:1; transform:none; }
+}

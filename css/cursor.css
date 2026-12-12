@@ -1,0 +1,28 @@
+/* 粒子球滑鼠浮標的外觀（動作在 js/cursor.js） */
+
+/* 畫粒子球的透明畫布，蓋滿整個視窗但不會擋到點擊 */
+.cursor-canvas{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  z-index:100;
+  pointer-events:none;
+}
+
+/* 球心的小亮點：緊跟滑鼠、完全不延遲，讓你知道實際會點到哪裡 */
+.cursor-dot{
+  position:fixed; left:0; top:0;
+  width:6px; height:6px;
+  margin:-3px 0 0 -3px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 1px rgba(14,17,20,.75), 0 0 10px 2px var(--accent);
+  z-index:101;
+  pointer-events:none;
+}
+
+/* 粒子球出現後才藏起原本的箭頭；滑鼠離開視窗時粒子球一起消失 */
+.has-orb, .has-orb *{ cursor:none !important; }
+html:not(.has-orb) .cursor-canvas,
+html:not(.has-orb) .cursor-dot{ display:none; }
+
+@media print{ .cursor-canvas, .cursor-dot{ display:none; } }

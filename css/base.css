@@ -1,0 +1,97 @@
+/* 全站基礎：色彩變數（深色金屬配色）、reset、排版、共用元件 */
+
+:root{
+  --bg:#0e1114;
+  --surface:#171b20;
+  --surface-2:#232930;
+  --ink:#eef1f4;
+  --muted:#a3acb7;
+  --accent:#9a8cff;
+  --accent-ink:#0e1114;
+  --accent-2:#ff8552;
+  --line:#2c333b;
+  --line-strong:#434c57;
+  --radius-s: 3px;
+  --radius-m: 4px;
+  color-scheme: dark;
+}
+/* 列印時換回白底黑字，淺色文字印在白紙上會看不清楚 */
+@media print{
+  :root{
+    --bg:#ffffff;
+    --surface:#ffffff;
+    --surface-2:#f1f2f4;
+    --ink:#16181c;
+    --muted:#50565e;
+    --accent:#5644d6;
+    --accent-ink:#ffffff;
+    --accent-2:#b8431a;
+    --line:#d5d9de;
+    --line-strong:#b4bac2;
+    color-scheme: light;
+  }
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans TC","Noto Sans",sans-serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{ background:var(--accent); color:var(--accent-ink); }
+
+a{ color:inherit; }
+img{ display:block; max-width:100%; }
+
+.wrap{
+  max-width:1040px;
+  margin:0 auto;
+  padding-inline: clamp(20px, 5vw, 56px);
+}
+
+h1,h2,h3{ margin:0; font-weight:900; text-wrap:balance; }
+p{ margin:0; }
+
+.serif{ font-family:"Noto Serif TC", serif; }
+.display{ font-family:"Unbounded","Noto Serif TC",serif; }
+.mono{ font-family:"IBM Plex Mono", monospace; }
+
+.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:"";
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  flex:none;
+}
+.eyebrow .rule{
+  flex:1 1 auto;
+  height:1px;
+  background:var(--line-strong);
+  min-width:24px;
+}
+
+section{
+  padding-block: clamp(52px, 8vw, 96px);
+}
+
+/* ---------- Shared headings & helpers (were inline styles) ---------- */
+.section-title{ font-size:clamp(1.5rem,3vw,2rem); }
+.sub-title{ font-size:clamp(1.3rem,2.6vw,1.7rem); }
+.sub-block{ margin-top:64px; }
+.text-link{ color:var(--accent); text-decoration:underline; }

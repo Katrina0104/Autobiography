@@ -1,0 +1,145 @@
+/* 上方選單、Hero 主視覺、頭像 */
+
+/* ---------- Nav mark ---------- */
+.brandmark{
+  position:sticky; top:0; z-index:5;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.brandmark .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-block:14px;
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.72rem;
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+.brandmark strong{ color:var(--ink); }
+.brandmark .dot{ color:var(--accent); }
+.brandmark nav{ display:flex; gap:20px; }
+.brandmark nav a{ text-decoration:none; }
+.brandmark nav a:hover{ color:var(--accent); }
+.brandmark .navlinks{ display:flex; }
+@media (max-width:640px){
+  .brandmark .navlinks{ display:none; }
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  overflow-x:clip;   /* 橢圓虛線環旋轉時會超出手機畫面，裁掉以免頁面可以左右滑 */
+  padding-top: clamp(40px, 7vw, 76px);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.35fr .9fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items:start;
+}
+@media (max-width:760px){
+  .hero-grid{ grid-template-columns:1fr; }
+}
+.hero h1.name-zh{
+  font-family:"Noto Serif TC", serif;
+  font-weight:900;
+  font-size: clamp(3rem, 9vw, 5.2rem);
+  line-height:1.02;
+  letter-spacing:.01em;
+}
+.hero .name-en{
+  font-family:"Unbounded", sans-serif;
+  font-weight:700;
+  font-size: clamp(.95rem, 1.8vw, 1.15rem);
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-top:14px;
+}
+.hero .role{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:1.02rem;
+}
+.hero .quote{
+  margin-top: 34px;
+  font-family:"Noto Serif TC", serif;
+  font-weight:700;
+  font-size: clamp(1.25rem, 2.6vw, 1.62rem);
+  line-height:1.55;
+  max-width:30ch;
+  position:relative;
+  padding-left:22px;
+  border-left:3px solid var(--accent-2);
+}
+
+.hero-cta{
+  display:flex; gap:12px; flex-wrap:wrap;
+  margin-top:36px;
+}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:11px 20px;
+  border-radius: var(--radius-s);
+  font-family:"IBM Plex Mono", monospace;
+  font-size:.78rem;
+  letter-spacing:.05em;
+  text-decoration:none;
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover{ transform:translateY(-1px); border-color:var(--accent); color:var(--accent); }
+.btn.primary{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border-color:var(--accent);
+}
+.btn.primary:hover{ color:var(--accent-ink); opacity:.92; }
+
+/* portrait */
+.portrait-wrap{
+  position:relative;
+  width:min(280px, 78%);
+  margin-inline:auto;
+}
+@media (min-width:761px){ .portrait-wrap{ margin-inline:0 0 0 auto; width:100%; max-width:300px; } }
+.portrait-ring{
+  position:absolute;
+  inset:-16px;
+  border-radius:50%;
+  border:1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: spin 34s linear infinite;
+}
+@media (prefers-reduced-motion: reduce){ .portrait-ring{ animation:none; } }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.portrait-photo{
+  position:relative;
+  aspect-ratio: 3/4;
+  border-radius:50%;
+  overflow:hidden;
+  border:1px solid var(--line-strong);
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.portrait-photo img{ width:100%; height:100%; object-fit:cover; }
+
+.meta-list{
+  margin-top:26px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.meta-row{
+  display:flex; gap:10px;
+  font-size:.86rem;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.meta-row:last-child{ border-bottom:none; padding-bottom:0; }
+.meta-row .k{
+  font-family:"IBM Plex Mono", monospace;
+  color:var(--muted);
+  flex:none;
+  width:6.4em;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding-top:.2em;
+}
+.meta-row .v{ color:var(--ink); }
