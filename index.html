@@ -233,17 +233,8 @@
     </article>
 
       </div>
-      <div class="fc-controls">
-        <button type="button" class="fc-btn" data-dir="-1" aria-label="上一個專案">&#8592;</button>
-        <div class="fc-dots" role="tablist" aria-label="選擇專案"></div>
-        <span class="fc-count mono" aria-live="polite">01 / 04</span>
-        <button type="button" class="fc-btn" data-dir="1" aria-label="下一個專案">&#8594;</button>
-      </div>
-      <p class="fc-hint mono">DRAG / SWIPE ↔ ・ 點擊照片查看介紹</p>
-      <div class="fc-detail" id="fc-detail" hidden>
-        <button type="button" class="fc-close" aria-label="關閉介紹">&#10005;</button>
-        <div class="fc-detail-body"></div>
-      </div>
+      <div class="fc-intros" aria-live="polite"></div>   <!-- 介紹由 js/carousel.js 搬到這裡 -->
+      <p class="fc-hint mono">← 左右滑動，或點旁邊的照片 →</p>
     </div>
 
     <!-- GameJam entries -->

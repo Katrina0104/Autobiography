@@ -36,8 +36,7 @@ body::after{
 .feat-card,
 .mini-card,
 .pcard,
-.grade-card,
-.fc-detail{
+.grade-card{
   background:linear-gradient(160deg, var(--surface-2), var(--surface) 45%);
   border-color:var(--line-strong);
   box-shadow:
@@ -47,5 +46,5 @@ body::after{
 
 @media print{
   body::before, body::after{ display:none; }
-  .feat-card, .mini-card, .pcard, .grade-card, .fc-detail{ background:none; box-shadow:none; }
+  .feat-card, .mini-card, .pcard, .grade-card{ background:none; box-shadow:none; }
 }

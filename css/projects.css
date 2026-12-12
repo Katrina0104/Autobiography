@@ -83,32 +83,44 @@
   display:inline-flex;
 }
 
-/* ---------- 3D featured carousel ---------- */
-.feat-carousel{ margin-top:30px; }
+/* ---------- 3D featured carousel ----------
+   寬螢幕：照片環鋪滿整排，介紹疊在上面；放大的照片在左、介紹在右。
+   窄螢幕：照片在上、介紹在下。 */
+.feat-carousel{
+  --photo:40%;               /* 照片放大後的寬度 */
+  --panel:370px;             /* 介紹的寬度 */
+  --panel-h:calc(var(--wide) * .3);   /* 介紹的高度，和放大的照片一樣高 */
+  --gap:20px;
+  --wide:min(1240px, 100vw - 40px);
+  width:var(--wide);         /* 比文字欄寬，左右才放得下旁邊的照片 */
+  margin:30px 0 0 calc((100% - var(--wide)) / 2);
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
+}
+.fc-stage, .fc-intros{ grid-area:1 / 1; }
 .fc-stage{
   position:relative;
+  min-height:440px;
   perspective:1700px;
-  perspective-origin:50% 35%;
+  perspective-origin:50% 50%;
   overflow:hidden;
   touch-action:pan-y;
   cursor:grab;
   user-select:none;
   -webkit-user-select:none;
   outline:none;
-  min-height:420px;
 }
 .fc-stage.is-dragging{ cursor:grabbing; }
-.fc-stage:focus-visible{ box-shadow:0 0 0 2px var(--accent); border-radius:var(--radius-m); }
+.fc-stage:focus-visible .fc-item[aria-hidden="false"]{ outline:2px solid var(--accent); outline-offset:3px; }   /* 用鍵盤操作時，框住正面的照片 */
 .fc-item{
   position:absolute;
-  top:12px;
+  top:50%;
   left:50%;
-  width:min(400px, 72%);
+  width:var(--photo);
   cursor:pointer;
-  margin:0 !important;
+  margin:0;
   backface-visibility:hidden;
   will-change:transform, opacity;
-  box-shadow:0 26px 50px -30px rgba(22,20,31,.5);
 }
 .fc-item::after{
   content:"";
@@ -119,76 +131,114 @@
 }
 .fc-item .feat-visual{ border-bottom:none; }
 .fc-item .feat-visual img{ aspect-ratio:4 / 3; -webkit-user-drag:none; pointer-events:none; }
-.fc-item > .feat-body{ display:none; }            /* info only shows after clicking the photo */
 .fc-cap{
   position:absolute; left:0; right:0; bottom:0;
-  padding:28px 16px 12px;
+  padding:40px 22px 18px;
   background:linear-gradient(to top, rgba(13,12,20,.82), rgba(13,12,20,0));
   color:#fff;
   font-weight:700;
-  font-size:.95rem;
+  font-size:1.3rem;
   line-height:1.35;
+  opacity:calc(1 - var(--zoom, 0) * 1.6);   /* 放大後標題交給右邊的介紹 */
   pointer-events:none;
 }
 .fc-cap small{
   display:block;
   font-family:"IBM Plex Mono", monospace;
   font-weight:400;
-  font-size:.66rem;
+  font-size:.9rem;
   letter-spacing:.06em;
   opacity:.75;
   margin-bottom:2px;
 }
-.fc-stage{ min-height:0; }
-.fc-detail{
-  margin:22px auto 0;
-  max-width:720px;
-  border:1px solid var(--line-strong);
+
+/* 介紹投影片：四份疊在同一格，大小固定；文字太長時在框內往下捲 */
+.fc-intros{
+  display:grid;
+  grid-template-rows:minmax(0, 1fr);
+  align-self:center;
+  width:var(--panel);
+  height:var(--panel-h);
+  margin-left:calc(50% + (var(--photo) + var(--gap) - var(--panel)) / 2);   /* 和照片合起來置中 */
+  z-index:1;
+  overflow-x:clip;           /* 還在右邊等待滑入的文字不要撐寬頁面 */
+  pointer-events:none;
+}
+.fc-intro{
+  grid-area:1 / 1;
+  /* 透黑底配純白字：只在這一塊把文字顏色變數換成白色 */
+  --ink:#fff;
+  --muted:#fff;
+  --line-strong:rgba(255,255,255,.45);
+  --glass:rgba(0, 0, 0, .5);         /* 最後的數字是不透明度，越小越透 */
+  border:1px solid rgba(255,255,255,.14);
+  padding:20px 22px;
   border-radius:var(--radius-m);
-  background:var(--surface);
-  position:relative;
-  animation:fcIn .35s ease;
-}
-.fc-detail[hidden]{ display:none; }
-.fc-close{
-  position:absolute; top:10px; right:10px;
-  width:32px; height:32px;
-  border-radius:50%;
-  border:1px solid var(--line);
-  background:var(--surface);
-  color:var(--muted);
-  cursor:pointer;
-}
-.fc-close:hover{ color:var(--accent); border-color:var(--accent); }
-@keyframes fcIn{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
-@media (prefers-reduced-motion: reduce){ .fc-detail{ animation:none; } }
-.fc-controls{
-  margin-top:6px;
-  display:flex; align-items:center; justify-content:center; gap:16px;
-}
-.fc-btn{
-  width:42px; height:42px;
-  border-radius:50%;
-  border:1px solid var(--line-strong);
-  background:var(--surface);
   color:var(--ink);
-  font-size:1.05rem;
-  cursor:pointer;
-  transition:transform .15s ease, border-color .15s ease, color .15s ease;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);        /* 把透過來的紋路變模糊，字才好讀 */
+  overflow:hidden auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.45) transparent;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity .2s ease, visibility 0s .2s;
 }
-.fc-btn:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-1px); }
-.fc-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-.fc-dots{ display:flex; gap:8px; }
-.fc-dot{
-  width:8px; height:8px; padding:0;
-  border-radius:999px;
-  border:none;
-  background:var(--line-strong);
-  cursor:pointer;
-  transition:width .25s ease, background .25s ease;
+.fc-intro.is-on{
+  visibility:visible;
+  opacity:1;
+  pointer-events:auto;
+  transition:opacity .3s ease;
 }
-.fc-dot[aria-selected="true"]{ width:26px; background:var(--accent); }
-.fc-count{ font-size:.75rem; color:var(--muted); min-width:4.5em; text-align:center; }
+/* 下面還有字的時候，底部顯示漸層和箭頭（.has-more 由 carousel.js 加上） */
+.fc-intro::after{
+  content:"↓";
+  position:sticky;
+  bottom:-20px;
+  display:block;
+  height:40px;
+  margin:-20px -22px -20px;
+  padding-top:14px;
+  text-align:center;
+  font-size:.9rem;
+  line-height:1.4;
+  background:linear-gradient(transparent, rgba(10,12,15,.92) 60%);
+  opacity:0;
+  transition:opacity .2s ease;
+  pointer-events:none;
+}
+.fc-intro.has-more::after{ opacity:1; }
+.fc-intro:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+/* 每一行從右邊滑進來，--i 是第幾行（由 carousel.js 編號） */
+.fc-intro > :not(.feat-points),
+.fc-intro .feat-points > li{
+  opacity:0;
+  transform:translateX(36px);
+}
+.fc-intro.is-on > :not(.feat-points),
+.fc-intro.is-on .feat-points > li{
+  opacity:1;
+  transform:none;
+  transition:opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+  transition-delay:calc(var(--i) * 80ms);
+}
+.fc-intro .feat-title{ font-size:1.5rem; margin-top:4px; }
+.fc-intro .feat-desc{ margin-top:12px; font-size:.88rem; }
+.fc-intro .feat-points{ margin-top:12px; gap:6px; }
+.fc-intro .feat-points li{ font-size:.82rem; line-height:1.6; }
+.fc-intro .feat-tags{ margin-top:14px; gap:4px 8px; }
+@media (prefers-reduced-motion: reduce){
+  .fc-intro, .fc-intro > *, .fc-intro .feat-points > li{ transition:none !important; }
+}
+
+@media (max-width:1080px){
+  .feat-carousel{ --photo:min(80%, 560px); width:auto; margin-left:0; }
+  .fc-stage, .fc-intros{ grid-area:auto; }
+  .fc-stage{ min-height:0; aspect-ratio:1 / .62; max-height:440px; }
+  .fc-intros{ width:100%; height:min(380px, 60vh); margin:18px 0 0; }
+}
+
 .fc-hint{ margin-top:10px; text-align:center; font-size:.68rem; letter-spacing:.12em; color:var(--muted); opacity:.7; }
 
 /* decorative svg visuals */
